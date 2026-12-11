@@ -1,14 +1,14 @@
 Day 19: Essential services: NTP/chrony, networking basics (nmcli, ip)
 ---
-नमस्ते dosto aur future ke Linux Admins! Welcome to this comprehensive RHCSA + RHCE training lesson. Aaj hum kuch bohot hi **essential services** aur **networking basics** ko explore karenge jo aapke servers ki stability aur connectivity ke liye foundation hain. Hum baat karenge time synchronization (NTP/chrony) ki, aur networking ke basics ko `nmcli` aur `ip` commands ke through samjhenge.
+Namaste dosto aur future ke Linux Admins! Welcome to this comprehensive RHCSA + RHCE training lesson. Aaj hum kuch bohot hi **essential services** aur **networking basics** ko explore karenge jo aapke servers ki stability aur connectivity ke liye foundation hain. Hum baat karenge time synchronization (NTP/chrony) ki, aur networking ke basics ko `nmcli` aur `ip` commands ke through samjhenge.
 
 Yeh topic RHCSA aur RHCE dono exams ke liye crucial hai, toh dhyaan se padhna aur practice karna!
 
 ---
 
-## ������ **RHCSA + RHCE Training Lesson: Essential Services - NTP/Chrony & Networking Basics**
+## **RHCSA + RHCE Training Lesson: Essential Services - NTP/Chrony & Networking Basics**
 
-### 1. ������ Concept Explanation (Hinglish)
+### 1. Concept Explanation (Hinglish)
 
 Jab hum servers manage karte hain, toh do cheezein hamesha sahi honi chahiye: **time** aur **connectivity**. Imagine karo ki aapka server galat time bata raha hai ya internet se connect hi nahi ho paa raha – kitni problems hongi, right? Yehi reason hai ki NTP/chrony aur networking basics itne important hain.
 
@@ -35,7 +35,7 @@ Jab hum servers manage karte hain, toh do cheezein hamesha sahi honi chahiye: **
     *   **Stratum**: NTP servers ko "stratum" levels mein classify kiya jaata hai. Stratum 0 atomic clocks hote hain, Stratum 1 un clocks se directly connected servers hote hain, aur Stratum 2 Stratum 1 servers se sync karte hain, and so on. Higher stratum number ka matlab less accurate time. Clients usually Stratum 2 ya 3 servers se sync karte hain.
     *   **Drift**: Server ka internal clock thoda-bahut "drift" karta hai (galat ho jaata hai). Chrony is drift ko monitor karta hai aur time ko adjust karta rehta hai.
 
-#### ������ **Networking Basics (nmcli, ip)**
+#### **Networking Basics (nmcli, ip)**
 
 *   **Yeh Kya Hai?**
     *   Networking ka matlab hai computers aur devices ko aapas mein connect karna taaki woh data share kar sakein aur services access kar sakein.
@@ -53,7 +53,7 @@ Jab hum servers manage karte hain, toh do cheezein hamesha sahi honi chahiye: **
 
 ---
 
-### 2. ������ Key Linux Commands (Hinglish)
+### 2. Key Linux Commands (Hinglish)
 
 #### ⏰ **Time Synchronization (chrony)**
 
@@ -85,7 +85,7 @@ Jab hum servers manage karte hain, toh do cheezein hamesha sahi honi chahiye: **
     sudo cat /etc/chrony.conf # File content dekhne ke liye
     ```
 
-#### ������ **Networking Basics (`nmcli`)**
+#### **Networking Basics (`nmcli`)**
 
 *   `**nmcli general status**`: NetworkManager ka overall status.
     ```bash
@@ -135,7 +135,7 @@ Jab hum servers manage karte hain, toh do cheezein hamesha sahi honi chahiye: **
     hostnamectl set-hostname serverX.example.com # Hostname set karne ke liye
     ```
 
-#### ������ **Networking Basics (`ip`)**
+#### **Networking Basics (`ip`)**
 
 *   `**ip a**` / `**ip addr show**`: Saare network interfaces aur unke IP addresses dekhne ke liye.
     ```bash
@@ -174,7 +174,7 @@ Jab hum servers manage karte hain, toh do cheezein hamesha sahi honi chahiye: **
 
 ---
 
-### 3. ������ Step-by-Step Examples (Hinglish)
+### 3. Step-by-Step Examples (Hinglish)
 
 Chalo kuch real-world scenarios mein in commands ko use karna seekhte hain.
 
@@ -263,7 +263,7 @@ Aapke server `server02.example.com` par ek naya network interface `enp0s8` hai. 
     ```
     `ip a` mein aapko `enp0s8` par naya IP dikhna chahiye. `ip r` mein default route dikhna chahiye.
 
-#### ������ **Example 3: Changing to DHCP using `nmcli`**
+#### **Example 3: Changing to DHCP using `nmcli`**
 
 Ab `static_enp0s8` connection ko DHCP par switch karna hai.
 
@@ -291,7 +291,7 @@ Ab `static_enp0s8` connection ko DHCP par switch karna hai.
     ```
     `ip a` mein ab DHCP se mila hua IP dikhna chahiye (usually `192.168.x.x` ya `10.x.x.x`).
 
-#### ������ **Example 4: Using `ip` for Quick Checks and Temporary Config**
+#### **Example 4: Using `ip` for Quick Checks and Temporary Config**
 
 Aapko `enp0s3` par quickly ek IP add karna hai test ke liye.
 
@@ -319,7 +319,7 @@ Aapko `enp0s3` par quickly ek IP add karna hai test ke liye.
 
 ---
 
-### 4. ������ Practice Tasks (Hinglish)
+### 4. Practice Tasks (Hinglish)
 
 Yeh tasks aap apni VM ya lab environment mein try kar sakte hain.
 
@@ -363,7 +363,7 @@ Yeh tasks aap apni VM ya lab environment mein try kar sakte hain.
 
 ---
 
-### 5. ������ Pro Tips / Common Mistakes (Hinglish)
+### 5. Pro Tips / Common Mistakes (Hinglish)
 
 #### ⏰ **NTP/Chrony Tips & Mistakes**
 
@@ -377,7 +377,7 @@ Yeh tasks aap apni VM ya lab environment mein try kar sakte hain.
 *   **Common Mistake 2 (Using `ntpd`)**: RHEL 8+ mein `ntpd` ko prefer nahi kiya jaata. Always use `chronyd`.
 *   **Common Mistake 3 (Offline Sync)**: Virtual machines ya cloud instances jo frequently suspend hote hain, wahan `chrony` bohot better kaam karta hai. Old `ntpd` ko time sync karne mein zyada time lagta tha.
 
-#### ������ **Networking Tips & Mistakes**
+#### **Networking Tips & Mistakes**
 
 *   **Pro Tip 1 (`nmcli` vs `ip`)**: Yaad rakho, `nmcli` persistent configurations ke liye hai jo reboot ke baad bhi rehti hain. `ip` commands temporary diagnostic aur testing ke liye better hain. Exam mein `nmcli` hi use karna hai persistent changes ke liye.
 *   **Pro Tip 2 (TAB Completion)**: `nmcli` commands bohot long hote hain. `nmcli con` ya `nmcli con mod  ipv4.add` use karke TAB completion ka bharpoor fayda uthao. Yeh aapka time bachayega aur typos kam karega.
